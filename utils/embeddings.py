@@ -4,7 +4,7 @@ import click
 import numpy as np
 from sentence_transformers import SentenceTransformer
 from .constants import Constants
-from langchain.vectorstores import chroma
+from langchain_community.vectorstores import chroma
 
 
 model = SentenceTransformer(model_name_or_path=Constants.model_label)
