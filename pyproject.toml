@@ -9,20 +9,21 @@ readme = "README.md"
 requires-python = ">=3.11,<4.0"
 dependencies = [
 	"click (>=8.1.8,<9.0.0)",
-	"pypdf2 (>=3.0.1,<4.0.0)",
 	"faiss-cpu (>=1.9.0.post1,<2.0.0)",
-	"numpy (>=1.22.4,<2)",
-	"sentence-transformers (>=3.4.0,<4.0.0)",
+	"numpy (>=1.26.2,<3.0.0)",
+	"sentence-transformers (>=6.3.0,<7.0.0)",
+	# Keep Poetry's CUDA extra resolution consistent with torch's CUDA 13.2 toolkit.
+	"nvidia-cublas (==13.4.1.3); platform_system == 'Linux'",
+	"nvidia-cuda-nvrtc (==13.2.86); platform_system == 'Linux'",
 	"openai (>=1.60.1,<2.0.0)",
-	"langchain (>=0.3.17,<0.4.0)",
-	"langgraph (>=0.2.69,<0.3.0)",
+	"langchain-text-splitters (>=1.2.0,<2.0.0)",
 	"chromadb (>=0.6.3,<0.7.0)",
-	"langchain-community (>=0.3.16,<0.4.0)",
-	"pypdf (>=5.2.0,<6.0.0)",
+	"langchain-community (>=0.4.1,<0.5.0)",
+	"pypdf (>=7.3.1,<8.0.0)",
 	"google-generativeai (>=0.8.4,<0.9.0)",
 	"tk (>=0.1.0,<0.2.0)",
 	"grpcio (>=1.70.0,<2.0.0)",
-	"python-dotenv (>=1.0.1,<2.0.0)",
+	"python-dotenv (>=1.2.2,<2.0.0)",
 	"anthropic (>=0.45.2,<0.46.0)"
 ]
 

@@ -1,6 +1,6 @@
 import click
 import os
-import PyPDF2
+from pypdf import PdfReader
 import json
 from datetime import datetime
 from .embeddings import embeddings_wrapper
@@ -12,7 +12,7 @@ import shutil
 import fileinput
 from uuid import uuid4 as uuid
 from pathlib import Path
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.document_loaders.text import TextLoader
 from langchain_community.document_loaders.pdf import PyPDFLoader
 import tkinter as tk
@@ -175,7 +175,7 @@ documentStore = DocumentStore()
 def parse_and_extract_text(file_path: str) -> str:
   click.echo(f"Parsing and extracting text from pdf: {file_path}")
   pdf_file = open(file_path, "rb")
-  pdf_reader = PyPDF2.PdfReader(pdf_file)
+  pdf_reader = PdfReader(pdf_file)
   text = ""
   for page in pdf_reader.pages:
     # page = pdf_reader.getPage(page_num)
